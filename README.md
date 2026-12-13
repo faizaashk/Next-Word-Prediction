@@ -12,11 +12,11 @@ Try the deployed application here:
 
 ### Prediction interface
 
-![Next word prediction interface](<screenshots/Screenshot 2026-12-13 at 6.47.42 PM.png>)
+![Next word prediction interface](<screenshots/demo1.png>)
 
 ### Additional application screenshot
 
-![Application screenshot](<screenshots/Screenshot 2026-12-13 at 6.48.08 PM.png>)
+![Application screenshot](<screenshots/demo2.png>)
 
 ## Features
 
