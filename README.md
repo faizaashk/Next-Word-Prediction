@@ -1,36 +1,41 @@
-# Next Word Prediction using RNN and LSTM
+# Next Word Prediction using LSTM
 
-An NLP project exploring recurrent neural networks for next-word prediction, with a Streamlit application powered by a trained LSTM model.
+A next-word prediction application built with Python, TensorFlow/Keras, and Streamlit. Enter a piece of text and the trained LSTM model predicts the most likely next word, along with its probability and a chart of the top word suggestions.
 
-## Project Overview
+## Live Demo
 
-The goal of this project is to build a language model that learns patterns in text and predicts a likely next word from a given sequence.
+Try the deployed application here:
 
-I created implementations for both **RNN** and **LSTM** model approaches. However, I could not complete training the RNN model because its computational requirements exceeded the resources available on my device.
+**[Next Word Prediction – Streamlit App](https://next-word-prediction4.streamlit.app/)**
 
-I therefore focused on the LSTM approach and adjusted selected model and training parameters to fit my device's computational capabilities. With these adjustments, I was able to train the LSTM model and use it in the prediction application.
+## Application Preview
 
-**Model status:** The RNN implementation was created but not fully trained. The LSTM model is the trained model used by the application.
+### Prediction interface
 
-## Model Approaches
+![Next word prediction interface](<screenshots/Screenshot 2026-12-13 at 6.47.42 PM.png>)
 
-### Recurrent Neural Network (RNN)
+### Additional application screenshot
 
-I implemented an RNN model to explore sequential text processing. Training could not be completed within the available compute and device constraints. The RNN implementation remains part of the project work for reference and future experimentation.
+![Application screenshot](<screenshots/Screenshot 2026-12-13 at 6.48.08 PM.png>)
 
-### Long Short-Term Memory (LSTM)
+## Features
 
-I developed an LSTM model as the practical trained model for this project. LSTM networks use gating mechanisms to retain relevant information across a sequence.
+- Accepts user-provided starting text.
+- Predicts the most likely next word using a trained LSTM model.
+- Displays the top prediction and its model probability.
+- Shows a chart of the top word suggestions and their probabilities.
+- Lets users adjust the number of suggestions.
+- Deployed online using Streamlit Community Cloud.
 
-To make training feasible on my device, I adjusted selected model/training parameters to work within the available hardware resources. I then trained the LSTM model and saved the model and tokenizer for use in the application.
+## Technologies Used
 
-## Streamlit Application
+- **Python** – application development
+- **TensorFlow / Keras** – LSTM model development and prediction
+- **NumPy** – numerical operations
+- **Streamlit** – interactive web application
+- **Jupyter Notebook** – model development and experimentation
 
-The Streamlit app provides an interface for entering a starting phrase and obtaining predictions from the trained LSTM model. The application uses the saved tokenizer to convert text into token sequences and passes the prepared sequence to the model.
-
-If iterative generation is enabled in the current app version, each predicted word is appended to the input and passed through the model again to generate a longer continuation. Output quality depends on the training data and model and is not guaranteed to be grammatically or factually correct.
-
-## Repository Structure
+## Project Structure
 
 ```text
 Next_word_pred/
@@ -41,72 +46,71 @@ Next_word_pred/
 │   └── tokenizer_config.pkl
 ├── notebooks/
 │   └── model_creation.ipynb
+├── screenshots/
+│   ├── Screenshot 2026-12-13 at 6.47.42 PM.png
+│   └── Screenshot 2026-12-13 at 6.48.08 PM.png
+├── .gitignore
 ├── README.md
-├── requirements.txt
-└── .gitignore
+└── requirements.txt
 ```
+
+## How It Works
+
+1. The user enters starting text in the Streamlit interface.
+2. The text is converted into a sequence using the saved tokenizer.
+3. The sequence is prepared to match the model's expected input length.
+4. The trained LSTM model calculates probabilities for possible next words.
+5. The app displays the highest-probability prediction and a chart of the top suggestions.
 
 ## Run Locally
 
-### 1. Clone the repository
+1. Clone the repository:
 
-```bash
-git clone <your-repository-url>
-cd Next_word_pred
-```
+   ```bash
+   git clone https://github.com/faizaashk/Next-Word-Prediction.git
+   cd Next-Word-Prediction
+   ```
 
-### 2. Create and activate a virtual environment
+2. Create and activate a virtual environment (optional but recommended):
 
-macOS / Linux:
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate
+   ```
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
+   On Windows, activate it with:
 
-Windows PowerShell:
+   ```bash
+   .venv\Scripts\activate
+   ```
 
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
+3. Install the dependencies:
 
-### 3. Install dependencies
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-```bash
-pip install -r requirements.txt
-```
+4. Start the Streamlit application from the repository root:
 
-### 4. Launch Streamlit
+   ```bash
+   streamlit run app/app.py
+   ```
 
-```bash
-streamlit run app/app.py
-```
+## Model Files
 
-Ensure the paths in `app/app.py` point to the model files in the `model/` directory. The model and tokenizer must be from the same training run.
+The application uses the trained LSTM model (`lstm_model.h5`) and the saved tokenizer configuration (`tokenizer_config.pkl`) from the `model/` directory. Keep these files in that directory so the application can load them.
 
-## Model Artifacts
+## Future Improvements
 
-- `lstm_model.h5` — trained Keras LSTM model.
-- `tokenizer_config.pkl` — tokenizer configuration used to convert text into token sequences.
-
-If the model file exceeds GitHub's regular file-size limits, use Git LFS or host the model artifact separately and document how to obtain it. Do not commit datasets unless their licence permits redistribution and they are needed in the repository.
-
-## Technologies
-
-- Python
-- TensorFlow / Keras
-- NumPy
-- Streamlit
-- Jupyter Notebook
-
-## Limitations and Future Work
-
-- The RNN implementation was not fully trained because of device and compute constraints.
-- The LSTM training configuration was adjusted to fit the available device resources.
-- Prediction quality depends on the training corpus and model configuration.
-- Future work could include training the RNN when more compute is available, comparing both architectures under the same conditions, evaluating prediction quality, and experimenting with larger or more diverse datasets.
+- Train and evaluate the model on a larger and more diverse text dataset.
+- Improve prediction quality through model and hyperparameter experimentation.
+- Extend the interface to generate longer text continuations.
+- Evaluate predictions using suitable language-model metrics.
 
 ## Author
 
-Add your name, GitHub profile, and dataset/source acknowledgements here before publishing.
+**Faiza Shaikh**
+
+- GitHub: [faizaashk](https://github.com/faizaashk)
+- Project Repository: [Next-Word-Prediction](https://github.com/faizaashk/Next-Word-Prediction)
+- Live Application: [next-word-prediction4.streamlit.app](https://next-word-prediction4.streamlit.app/)
