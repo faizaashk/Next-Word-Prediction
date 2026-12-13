@@ -9,9 +9,9 @@ from tensorflow.keras.preprocessing.sequence import pad_sequences
 
 # This app is configured for the supplied lstm_model.h5 and
 # tokenizer_config.pkl files.
-ROOT = Path(__file__).resolve().parent
-MODEL_PATH = ROOT / "lstm_model.h5"
-TOKENIZER_PATH = ROOT / "tokenizer_config.pkl"
+ROOT = Path(__file__).resolve().parent.parent
+MODEL_PATH = ROOT / "model" / "lstm_model.h5"
+TOKENIZER_PATH = ROOT / "model" / "tokenizer_config.pkl"
 
 st.set_page_config(
     page_title="Next Word Predictor",
